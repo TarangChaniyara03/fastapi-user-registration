@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Registration Form</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="form-box">
+            <div class="form-header">
+                <h2>Registration Form</h2>
+                <p>filling out the form of Savitriya Tech pvt ltd</p>
+            </div>
+
+            
+            <form id="regForm">
+                <!-- Full Name -->
+                <div class="input">
+                    <label>Full Name</label>
+                    <div class="input2">
+                        <i class="fas fa-user"></i>
+                        <input type="text" name="name" placeholder="Your name" required>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="input">
+                    <label>Email Address</label>
+                    <div class="input2">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" name="email" placeholder="tarang@gmail.com" required>
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div class="input">
+                    <label>Password</label>
+                    <div class="input2">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" name="password" placeholder="••••••••" required>
+                    </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="input">
+                    <label>Phone Number</label>
+                    <div class="input2">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" name="phone" placeholder="+91 9999999999" required>
+                    </div>
+                </div>
+
+                <!-- Gender -->
+                <div class="input">
+                    <label>Gender</label>
+                    <div class="radio">
+                        <label>
+                            <input type="radio" name="gender" value="male" checked>
+                            Male
+                        </label>
+                        <label>
+                            <input type="radio" name="gender" value="female">
+                            Female
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Button -->
+                <button type="submit" class="submit-btn">
+                    Sign Up Now <i class="fas fa-paper-plane"></i>
+                </button>
+
+            </form>
+            <div style="text-align: center; margin-top: 15px;">
+                <p style="font-size: 14px; color: #666;">
+                Already have an account? <a href="login.html" style="color: #6366f1;">Login here</a>
+                </p>
+                </div>
+        
+    </div>
+
+        <script>
+            document.getElementById('regForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const data = Object.fromEntries(new FormData(this).entries());
+                console.log("Sending data:", data);
+                
+                fetch("http://127.0.0.1:8000/register", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(data)
+                })
+                .then(response => response.json())
+                .then(result => {
+                    alert('Registered Successfully! User ID: ' + result.user_id);
+                    console.log("Response:", result);
+                    document.getElementById('regForm').reset();
+                })
+                .catch(error => {
+                    alert('Registration failed: ' + error);
+                    console.error("Error:", error);
+                });
+            });
+        </script>
+        
+
+  
+</body>
+</html>
+
+<!--
+    document.getElementById("regForm").addEventListener("submit", async function(e) {
+        e.preventDefault();
+    
+        const data = {
+            name: this.name.value,
+            email: this.email.value,
+            password: this.password.value,
+            phone: this.phone.value,
+            gender: this.gender.value
+        };
+    
+        try {
+            const response = await fetch("http://127.0.0.1:8000/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            });
+    
+            const result = await response.json();
+    
+            if (response.ok) {
+                alert("User Registered Successfully!");
+                this.reset();
+            } else {
+                alert("Error saving user");
+            }
+    
+        } catch (error) {
+            alert("Backend not running!");
+        }
+    });
+
+    fetch("http://127.0.0.1:8000/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+});
+    -->
